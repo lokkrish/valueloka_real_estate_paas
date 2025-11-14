@@ -6,6 +6,7 @@
 const { sequelize } = require('../config/database');
 const User = require('./User');
 const Builder = require('./Builder');
+const Subscription = require('./Subscription');
 
 // Model associations
 const setupAssociations = () => {
@@ -21,10 +22,21 @@ const setupAssociations = () => {
     as: 'user',
   });
 
+  // Builder <-> Subscription (One-to-One)
+  Builder.hasOne(Subscription, {
+    foreignKey: 'builder_id',
+    as: 'subscription',
+    onDelete: 'CASCADE',
+  });
+
+  Subscription.belongsTo(Builder, {
+    foreignKey: 'builder_id',
+    as: 'builder',
+  });
+
   // Additional associations will be added as models are created
   // User hasMany Favorite
   // User hasMany Review
-  // Builder hasOne Subscription
   // Builder hasMany Project
   // Builder hasMany Domain
   // Builder hasMany Lead
@@ -38,5 +50,6 @@ module.exports = {
   sequelize,
   User,
   Builder,
+  Subscription,
   setupAssociations,
 };
